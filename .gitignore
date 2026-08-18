@@ -1,0 +1,24 @@
+# credentials — never commit
+.env
+.env.*
+!.env.example
+*.key
+
+# run outputs and caches
+results/
+.cache/
+.gsaudit_cache/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# os
+.DS_Store

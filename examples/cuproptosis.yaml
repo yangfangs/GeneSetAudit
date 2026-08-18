@@ -1,0 +1,52 @@
+# Worked example: cuproptosis (copper-dependent regulated cell death).
+# A young mechanism whose gene set is still thinly annotated in GO/MSigDB —
+# exactly the situation this tool is meant for.
+#
+#   gsaudit curate -c examples/cuproptosis.yaml --limit 40
+#   gsaudit verify -c examples/cuproptosis.yaml --genes FDX1,DLAT,LIAS
+
+seed: 42
+
+topic:
+  name: cuproptosis
+  description: copper-dependent regulated cell death via lipoylated TCA-cycle protein aggregation
+  aliases:
+    - copper-induced cell death
+    - cuproptosis
+
+pubmed:
+  queries:
+    - "cuproptosis"
+    - "copper-induced cell death mitochondria"
+    - "FDX1 lipoylation copper"
+  retmax: 80
+  mindate: "2010"
+  maxdate: "2100"
+  email_env: ENTREZ_EMAIL
+
+# Genes the curator already accepts. They anchor the extraction prompt and are
+# never counted as model output when the hallucination rate is computed.
+seed_genes: [FDX1, LIAS, LIPT1, LIPT2, DLD, DLAT, PDHA1, PDHB, MTF1, GLS,
+             CDKN2A, SLC31A1, ATP7A, ATP7B]
+
+# Optional cross-check against a curated resource. Requires the `reference` extra.
+reference:
+  libraries: ["GO_Biological_Process_2021"]
+  keywords: ["copper ion", "cellular response to copper"]
+
+decision:
+  min_confidence: 0.5     # below this, and unsupported by the reference set, abstain
+  require_evidence: true  # a gene with no PMID and no reference support cannot be selected
+
+verify:
+  context: ""             # optional disease or tissue framing, e.g. "colorectal cancer"
+  n_assertions: "4-6"
+  topk: 6
+  retmax_per_gene: 20
+  extra_terms: []         # defaults to the topic name and its aliases
+
+output:
+  dir: results/cuproptosis
+  geneset_tsv: geneset.tsv
+  curation_report: curation_report.csv
+  metrics: metrics.json

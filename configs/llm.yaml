@@ -1,0 +1,17 @@
+# How the model is called. Any OpenAI-compatible endpoint works.
+# Credentials come from the environment or ./.env — never put a key in this file.
+
+api_key_env: OPENAI_API_KEY
+base_url_env: OPENAI_BASE_URL
+base_url: "https://api.openai.com/v1"   # used only if the env var is unset
+
+# An instruction-tuned model in the 14B class is the practical floor for this task:
+# smaller models tend to drop out of the requested JSON schema on long abstracts.
+model: "gpt-4o-mini"
+
+temperature: 0.0        # curation must be reproducible, so decode greedily
+max_tokens: 1200
+seed: 42
+
+rate_limit_sleep: 0.4   # seconds between requests
+cache_dir: ".gsaudit_cache"   # identical requests are never paid for twice

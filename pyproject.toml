@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genesetaudit"
+version = "0.1.0"
+description = "Auditable, hallucination-quantified gene-set curation with large language models"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Fang Yang" }]
+keywords = ["gene set", "curation", "large language models", "hallucination", "bioinformatics"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+  "pyyaml>=6.0",
+  "openai>=1.0",
+  "biopython>=1.81",
+  "mygene>=3.2",
+]
+
+[project.optional-dependencies]
+reference = ["gseapy>=1.0"]           # cross-check against GO / MSigDB libraries
+retrieval = ["scikit-learn>=1.0"]     # TF-IDF retrieval backend
+retrieval-dense = ["sentence-transformers>=2.2", "faiss-cpu>=1.7"]
+dev = ["pytest>=7.0", "ruff>=0.1"]
+
+[project.scripts]
+gsaudit = "genesetaudit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["genesetaudit*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "GeneSetAudit: auditable, hallucination-quantified gene-set curation with large language models"
+abstract: >-
+  A framework that builds gene sets from the literature with a large language
+  model while grounding every proposed symbol, fact-checking every generated
+  assertion against retrieved evidence, and reporting hallucination and
+  abstention rates alongside the resulting gene set.
+authors:
+  - family-names: Yang
+    given-names: Fang
+version: 0.1.0
+license: MIT
+keywords:
+  - gene set curation
+  - large language models
+  - hallucination
+  - retrieval-augmented generation
+  - bioinformatics

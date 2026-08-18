@@ -1,0 +1,38 @@
+# Blank topic config. Copy, fill in, run. Only the marked fields are required.
+
+seed: 42
+
+topic:
+  name: ""              # REQUIRED, e.g. "ferroptosis"; injected into every prompt
+  description: ""       # REQUIRED, one clause a curator would accept as a definition
+  aliases: []           # synonyms used when retrieving per-gene evidence
+
+pubmed:
+  queries: []           # REQUIRED unless seed_genes is non-empty
+  retmax: 100           # per query; the union is deduplicated before extraction
+  mindate: "2000"
+  maxdate: "2100"
+  email_env: ENTREZ_EMAIL
+
+seed_genes: []          # genes you already accept; excluded from the hallucination rate
+
+reference:
+  libraries: []         # e.g. ["GO_Biological_Process_2021"]
+  keywords: []          # term-name substrings that define the reference set
+
+decision:
+  min_confidence: 0.5
+  require_evidence: true
+
+verify:
+  context: ""
+  n_assertions: "4-6"
+  topk: 6
+  retmax_per_gene: 20
+  extra_terms: []
+
+output:
+  dir: results/my_topic
+  geneset_tsv: geneset.tsv
+  curation_report: curation_report.csv
+  metrics: metrics.json
