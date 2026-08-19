@@ -137,22 +137,3 @@ If this framework is useful in your work, please cite the accompanying paper
 ## License
 
 MIT — see [`LICENSE`](LICENSE).
-
----
-
-## 中文说明
-
-用大模型从文献里建基因集，问题从来不是"能不能建出来"，而是"建出来的东西敢不敢用"。
-GeneSetAudit 把模型当作一个会出错的读者：它提出的每一个基因符号都要先在基因数据库里
-接地（grounding）才能入选，它对基因作出的每一条机制断言都要与检索到的证据逐条比对，
-出错的部分被统计成**幻觉率**、证据不足的部分被**弃权**并排除在结论之外。
-
-产出不只是一个基因列表，而是基因列表 + 每一个被剔除项及其剔除原因的完整记录。
-
-- 换课题只改配置：主题名、描述、检索式、种子基因、阈值都在 YAML 里，提示词模板见
-  [`genesetaudit/prompts.py`](genesetaudit/prompts.py)，不需要改代码。
-- 判定规则是纯函数（[`genesetaudit/decide.py`](genesetaudit/decide.py)，不联网、不调模型），
-  可以被直接阅读、单测与质疑——这是"可审计"的实际含义。
-- 种子基因是策展者输入，不计入幻觉率分母，因此往种子表里塞基因无法粉饰指标。
-- 温度 0 + 固定 seed + 请求级磁盘缓存，重跑同一配置不重复计费且结果一致。
-- 只产数据（TSV/CSV/JSON/Markdown），不出图、不做下游统计。
